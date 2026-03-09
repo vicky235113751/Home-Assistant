@@ -36,6 +36,7 @@ class ArcamFmjCoordinator(DataUpdateCoordinator[State]):
         )
         self.client = client
         self.state = State(client, zone)
+        self.last_update_success = False
 
     async def _async_initial_update(self) -> None:
         """Perform initial state update after connection is established."""

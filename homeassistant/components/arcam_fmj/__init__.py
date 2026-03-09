@@ -65,10 +65,11 @@ async def _run_client(
                 await client.start()
 
             _LOGGER.debug("Client connected %s", client.host)
-            for coordinator in coordinators.values():
-                await coordinator.state.start()
 
             try:
+                for coordinator in coordinators.values():
+                    await coordinator.state.start()
+
                 with client.listen(_listen):
                     for coordinator in coordinators.values():
                         coordinator.async_notify_connected()
