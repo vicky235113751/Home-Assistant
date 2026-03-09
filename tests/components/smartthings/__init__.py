@@ -108,19 +108,19 @@ DEVICES_FIXTURES = [
 
 
 def get_device_status(device_name: str) -> DeviceStatus:
-    """Get the fixture name for a given node ID."""
+    """Load a DeviceStatus object from a fixture for the given device name."""
     return DeviceStatus.from_json(
         load_fixture(f"device_status/{device_name}.json", DOMAIN)
     )
 
 
 def get_device_response(device_name: str) -> DeviceResponse:
-    """Get the fixture name for a given node ID."""
+    """Load a DeviceResponse object from a fixture for the given device name."""
     return DeviceResponse.from_json(load_fixture(f"devices/{device_name}.json", DOMAIN))
 
 
 @cache
-def get_fixture_name(device_id: int) -> dict[int, str]:
+def get_fixture_name(device_id: str) -> str:
     """Get the fixture name for a given node ID."""
     for fixture_name in DEVICES_FIXTURES:
         for device in get_device_response(fixture_name).items:
