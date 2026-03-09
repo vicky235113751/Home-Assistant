@@ -106,7 +106,9 @@ def device_fixture() -> str | None:
 
 
 @pytest.fixture
-def devices(mock_smartthings: AsyncMock, device_fixture: str | None) -> Generator[AsyncMock]:
+def devices(
+    mock_smartthings: AsyncMock, device_fixture: str | None
+) -> Generator[AsyncMock]:
     """Return a specific device."""
     if device_fixture is not None:
         mock_smartthings.get_devices.return_value = get_device_response(
