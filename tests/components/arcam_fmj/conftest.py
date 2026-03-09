@@ -130,10 +130,9 @@ async def player_setup_fixture(
             return state_2
         raise ValueError(f"Unknown player zone: {zone}")
 
-    async def _mock_run_client(hass, client, coordinators, interval):
+    async def _mock_run_client(hass: HomeAssistant, client, coordinators, interval):
         for coordinator in coordinators.values():
             coordinator.async_notify_connected()
-        await hass.async_block_till_done()
 
     await async_setup_component(hass, "homeassistant", {})
 

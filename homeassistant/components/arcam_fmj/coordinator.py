@@ -46,7 +46,10 @@ class ArcamFmjCoordinator(DataUpdateCoordinator[State]):
             _LOGGER.debug(
                 "Connection lost during initial update for zone %s", self.state.zn
             )
+            self.last_update_success = False
+            self.async_update_listeners()
         else:
+            self.last_update_success = True
             self.async_set_updated_data(self.state)
 
     async def _async_update_data(self) -> State:
@@ -67,8 +70,6 @@ class ArcamFmjCoordinator(DataUpdateCoordinator[State]):
     @callback
     def async_notify_connected(self) -> None:
         """Handle client connected."""
-        self.last_update_success = True
-        self.async_set_updated_data(self.state)
         self.hass.async_create_task(self._async_initial_update())
 
     @callback

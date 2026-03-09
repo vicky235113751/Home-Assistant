@@ -13,18 +13,22 @@ from homeassistant.helpers.update_coordinator import UpdateFailed
 async def test_initial_update_connection_failed(
     hass: HomeAssistant, coordinator_1: ArcamFmjCoordinator, state_1: Mock
 ) -> None:
-    """Test _async_initial_update handles ConnectionFailed gracefully."""
+    """Test _async_initial_update marks unavailable on ConnectionFailed."""
+    coordinator_1.last_update_success = True
     state_1.update.side_effect = ConnectionFailed
     await coordinator_1._async_initial_update()
     state_1.update.assert_called_once()
+    assert coordinator_1.last_update_success is False
 
 
 async def test_initial_update_success(
     hass: HomeAssistant, coordinator_1: ArcamFmjCoordinator, state_1: Mock
 ) -> None:
-    """Test _async_initial_update sets data on success."""
+    """Test _async_initial_update marks available and sets data on success."""
+    coordinator_1.last_update_success = False
     await coordinator_1._async_initial_update()
     state_1.update.assert_called_once()
+    assert coordinator_1.last_update_success is True
     assert coordinator_1.data is state_1
 
 
