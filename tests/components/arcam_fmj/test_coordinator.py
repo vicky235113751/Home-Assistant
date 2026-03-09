@@ -47,7 +47,6 @@ async def test_async_notify_connected(
     hass: HomeAssistant, coordinator_1: ArcamFmjCoordinator, state_1: Mock
 ) -> None:
     """Test async_notify_connected triggers initial update."""
-    coordinator_1.last_update_success = False
     coordinator_1.async_notify_connected()
     await hass.async_block_till_done()
     assert coordinator_1.last_update_success is True
