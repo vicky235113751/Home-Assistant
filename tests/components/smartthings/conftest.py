@@ -100,7 +100,7 @@ def mock_smartthings() -> Generator[AsyncMock]:
 
 
 @pytest.fixture
-def device_fixture() -> Generator[str]:
+def device_fixture() -> str | None:
     """Return every device."""
     return None
 
